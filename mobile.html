@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>芦苇 - 手机端展示</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height:100vh;
+  padding:24px 0;
+  background:#F7FAF3;
+  font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
+}
+.export-toolbar {
+  width:min(100vw,460px);
+  margin:0 auto 14px;
+  padding:0 18px;
+  display:flex;
+  justify-content:flex-end;
+}
+.export-btn {
+  appearance:none;
+  border:0;
+  border-radius:999px;
+  background:#20382A;
+  color:#fff;
+  padding:10px 18px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 10px 24px rgba(45,74,53,0.16);
+}
+.export-btn:active { transform:translateY(1px); }
+.mobile-banner {
+  position:relative;
+  width:min(100vw,460px);
+  min-height:920px;
+  margin:0 auto;
+  padding:46px 30px 38px;
+  overflow:hidden;
+  background:#EEF6E5;
+}
+.bg-circle {
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+.bg-circle.large {
+  width:360px;
+  height:360px;
+  right:-160px;
+  top:-90px;
+  background:#D8EBC8;
+  opacity:0.44;
+}
+.bg-circle.medium {
+  width:210px;
+  height:210px;
+  left:-90px;
+  bottom:126px;
+  background:#E8D9AD;
+  opacity:0.2;
+}
+.content {
+  position:relative;
+  z-index:2;
+}
+.logo-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+}
+.logo-img {
+  width:42px;
+  height:42px;
+  object-fit:cover;
+  border-radius:10px;
+}
+.app-name {
+  font-size:19px;
+  font-weight:650;
+  color:#263D2E;
+  letter-spacing:0.2px;
+  white-space:nowrap;
+}
+.art-title {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.28);
+  border:1px solid rgba(255,255,255,0.5);
+  box-shadow:0 10px 24px rgba(45,74,53,0.06), inset 0 1px 0 rgba(255,255,255,0.36);
+  color:rgba(45,74,53,0.42);
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:0.4px;
+  backdrop-filter:blur(8px);
+  transform:rotate(-4deg);
+  white-space:nowrap;
+}
+.tagline {
+  max-width:330px;
+  margin-bottom:16px;
+  color:#20382A;
+  font-size:38px;
+  font-weight:760;
+  line-height:1.14;
+}
+.tagline span { color:#5E7466; }
+.desc {
+  max-width:320px;
+  margin-bottom:22px;
+  color:#6D746B;
+  font-size:14px;
+  line-height:1.8;
+}
+.tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:26px;
+}
+.tag {
+  padding:7px 13px;
+  border-radius:100px;
+  background:#E8EDE1;
+  color:#364A3C;
+  font-size:12px;
+  font-weight:600;
+}
+.tag:nth-child(1) { background:#D8EACC; color:#2F6042; }
+.tag:nth-child(2) { background:#F2E8C3; color:#67582A; }
+.tag:nth-child(3) { background:#E5ECEC; color:#35545D; }
+.tag:nth-child(4) { background:#EFEAE0; color:#5C5140; }
+.tag:nth-child(5) { background:#E9ECDD; color:#465744; }
+.tag:nth-child(6) { background:#DDEBE7; color:#365950; }
+.btn-download {
+  display:inline-flex;
+  min-height:46px;
+  align-items:center;
+  gap:10px;
+  margin-bottom:32px;
+  padding:12px 20px;
+  border-radius:15px;
+  background:#111;
+  color:#fff;
+  text-decoration:none;
+}
+.btn-download .btn-icon {
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+}
+.btn-download .btn-text-top {
+  margin-bottom:4px;
+  font-size:9px;
+  line-height:1;
+  letter-spacing:0.3px;
+  opacity:0.7;
+}
+.btn-download .btn-text-main {
+  font-size:15px;
+  font-weight:650;
+  line-height:1;
+  letter-spacing:0.1px;
+}
+.screenshots {
+  position:relative;
+  z-index:2;
+  height:420px;
+  margin-top:8px;
+}
+.phone-wrap {
+  position:absolute;
+  overflow:hidden;
+  border:2px solid rgba(255,255,255,0.74);
+  border-radius:25px;
+  background:#DDE8D4;
+}
+.phone-wrap img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top;
+}
+.phone-main {
+  width:194px;
+  height:420px;
+  left:50%;
+  top:0;
+  z-index:3;
+  transform:translateX(-50%) rotate(1.5deg);
+  box-shadow:0 24px 52px rgba(45,74,53,0.22), 0 7px 16px rgba(45,74,53,0.12);
+}
+.phone-left {
+  width:146px;
+  height:316px;
+  left:0;
+  top:54px;
+  z-index:2;
+  transform:rotate(-7deg);
+  box-shadow:0 18px 36px rgba(45,74,53,0.14);
+}
+.phone-right {
+  width:146px;
+  height:316px;
+  right:0;
+  top:68px;
+  z-index:1;
+  opacity:0.64;
+  transform:rotate(7deg);
+  box-shadow:0 15px 30px rgba(45,74,53,0.11);
+}
+@media (max-width:360px) {
+  .mobile-banner { padding-left:22px; padding-right:22px; }
+  .tagline { font-size:34px; }
+  .art-title { display:none; }
+  .phone-main { width:166px; height:360px; }
+  .phone-left,
+  .phone-right { width:124px; height:268px; }
+}
+</style>
+</head>
+<body>
+<div class="export-toolbar">
+  <button class="export-btn" type="button" data-download-target="mobile-capture" data-filename="reed-mobile-2x.png" data-scale="2">下载 2 倍 PNG</button>
+</div>
+
+<div class="mobile-banner" id="mobile-capture">
+  <div class="bg-circle large"></div>
+  <div class="bg-circle medium"></div>
+
+  <div class="content">
+    <div class="logo-row">
+      <img class="logo-img" src="assets/logo.png" alt="芦苇 logo">
+      <span class="app-name">芦苇</span>
+      <span class="art-title">发现好内容</span>
+    </div>
+
+    <div class="tagline">订阅全品类内容，<br><span>按兴趣发现内容</span></div>
+    <p class="desc">
+      RSS、博客、播客、论坛、新闻一站聚合<br>
+      今日精选 + 兴趣推荐，AI 定制专属频道
+    </p>
+
+    <div class="tags">
+      <span class="tag">RSS</span>
+      <span class="tag">内容推荐</span>
+      <span class="tag">智能总结</span>
+      <span class="tag">外文翻译</span>
+      <span class="tag">原文阅读</span>
+      <span class="tag">今日精选</span>
+      <span class="tag">互动与发布</span>
+    </div>
+
+    <a class="btn-download" href="#">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+      </svg>
+      <div>
+        <div class="btn-text-top">前往 App Store</div>
+        <div class="btn-text-main">下载芦苇</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="screenshots">
+    <div class="phone-wrap phone-left"><img src="assets/screenshot2.png" alt="详情页"></div>
+    <div class="phone-wrap phone-main"><img src="assets/screenshot1.png" alt="发现页"></div>
+    <div class="phone-wrap phone-right"><img src="assets/screenshot3.png" alt="文章详情页"></div>
+  </div>
+</div>
+<script>
+async function inlineImages(root) {
+  const images = Array.from(root.querySelectorAll("img"));
+  await Promise.all(images.map(async (img) => {
+    const src = img.currentSrc || img.src;
+    if (!src || src.startsWith("data:")) return;
+    const response = await fetch(src);
+    const blob = await response.blob();
+    const dataUrl = await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.readAsDataURL(blob);
+    });
+    img.src = dataUrl;
+  }));
+}
+
+async function downloadNodeAsPng(targetId, filename, scale) {
+  const node = document.getElementById(targetId);
+  const rect = node.getBoundingClientRect();
+  const width = Math.round(rect.width);
+  const height = Math.round(rect.height);
+  const clone = node.cloneNode(true);
+  clone.style.width = width + "px";
+  clone.style.height = height + "px";
+  await inlineImages(clone);
+
+  const styles = Array.from(document.querySelectorAll("style")).map((style) => style.textContent).join("\n");
+  const wrapper = document.createElement("div");
+  wrapper.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+  const styleNode = document.createElement("style");
+  styleNode.textContent = styles;
+  wrapper.appendChild(styleNode);
+  wrapper.appendChild(clone);
+
+  const serialized = new XMLSerializer().serializeToString(wrapper);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><foreignObject width="${width}" height="${height}">${serialized}</foreignObject></svg>`;
+  const image = new Image();
+  image.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const link = document.createElement("a");
+    link.download = filename;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+  image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+document.querySelectorAll("[data-download-target]").forEach((button) => {
+  button.addEventListener("click", () => {
+    downloadNodeAsPng(button.dataset.downloadTarget, button.dataset.filename, Number(button.dataset.scale || 1));
+  });
+});
+</script>
+</body>
+</html>
